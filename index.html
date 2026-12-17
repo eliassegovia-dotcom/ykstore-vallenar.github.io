@@ -1,0 +1,182 @@
+<!D<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>YK Store | Consolas, Juegos y Accesorios en Vallenar</title>
+  <style>
+    :root {
+      --bg-dark: #09121e;
+      --card-bg: #101f33;
+      --cyan: #00e5ff;
+      --gold: #f5b942;
+      --text-main: #f0f4f8;
+      --text-muted: #9fb3c8;
+      --green-wa: #25d366;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, sans-serif; }
+    body { background-color: var(--bg-dark); color: var(--text-main); line-height: 1.6; }
+    header { background: linear-gradient(180deg, #0d1b2a 0%, var(--bg-dark) 100%); text-align: center; padding: 35px 20px 20px; border-bottom: 1px solid #1e3554; }
+    .brand-title { font-size: 2.5rem; font-weight: 900; letter-spacing: 2px; background: linear-gradient(90deg, var(--cyan), var(--gold)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .subtitle { color: var(--gold); font-weight: 600; letter-spacing: 1px; margin-top: 4px; font-size: 0.95rem; }
+    .rules-banner { max-width: 980px; margin: 20px auto; background-color: #13263e; border: 1px solid var(--cyan); border-radius: 10px; padding: 14px 20px; display: flex; flex-wrap: wrap; justify-content: space-around; gap: 12px; text-align: center; }
+    .rule-item { font-size: 0.95rem; }
+    .rule-item strong { color: var(--gold); }
+    .container { max-width: 1100px; margin: 0 auto; padding: 20px; }
+    .section-title { font-size: 1.5rem; margin-bottom: 20px; border-left: 4px solid var(--cyan); padding-left: 12px; }
+    .catalog { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 22px; }
+    .card { background-color: var(--card-bg); border: 1px solid #1e3554; border-radius: 12px; overflow: hidden; display: flex; flex-direction: column; justify-content: space-between; }
+    .card:hover { border-color: var(--cyan); }
+    .card img { width: 100%; height: 220px; object-fit: cover; background-color: #070e17; }
+    .card-body { padding: 18px; display: flex; flex-direction: column; flex-grow: 1; }
+    .badge { display: inline-block; align-self: flex-start; background-color: rgba(0, 229, 255, 0.15); color: var(--cyan); font-size: 0.75rem; font-weight: bold; padding: 3px 8px; border-radius: 5px; margin-bottom: 8px; }
+    .card-title { font-size: 1.15rem; margin-bottom: 10px; color: #ffffff; }
+    .card-desc { font-size: 0.88rem; color: var(--text-muted); margin-bottom: 15px; flex-grow: 1; }
+    .card-desc ul { padding-left: 18px; margin-top: 6px; }
+    .card-desc li { margin-bottom: 4px; }
+    .price { font-size: 1.45rem; font-weight: bold; color: var(--gold); margin-bottom: 14px; }
+    .btn-buy { display: block; text-align: center; background-color: var(--green-wa); color: #06210f; font-weight: bold; text-decoration: none; padding: 12px; border-radius: 8px; }
+    .btn-buy:hover { opacity: 0.9; }
+    footer { text-align: center; padding: 30px 20px; margin-top: 40px; border-top: 1px solid #1e3554; color: var(--text-muted); font-size: 0.85rem; }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1 class="brand-title">YK STORE</h1>
+    <p class="subtitle">CONSOLAS • JUEGOS • ACCESORIOS</p>
+  </header>
+
+  <div class="container">
+    <div class="rules-banner">
+      <div class="rule-item">📍 <strong>Solo retiro en domicilio (Vallenar)</strong></div>
+      <div class="rule-item">🚫 <strong>No realizamos envíos</strong> por el momento</div>
+      <div class="rule-item">🕒 Consultas: <strong>07:00 a 00:00 hrs</strong></div>
+    </div>
+
+    <h2 class="section-title">Stock Disponible</h2>
+
+    <div class="catalog">
+
+      <div class="card">
+        <img src="xbox360.jpeg" alt="Xbox 360 E Desbloqueada">
+        <div class="card-body">
+          <span class="badge">DISPONIBLE • DESBLOQUEADA</span>
+          <h3 class="card-title">Pack Xbox 360 E Desbloqueada + Kinect + 14 Juegos</h3>
+          <div class="card-desc">
+            Consola probada con todo incluido:
+            <ul>
+              <li>Sensor Kinect + Fuente de poder + Cable HDMI</li>
+              <li>1 Mando con batería recargable (4000 mAh) y cable cargador</li>
+              <li>Pendrive Kingston (~32 GB) con 6 juegos instalados (L4D2, Minecraft, Pac-Man, CoD Black Ops, Forza Horizon 2, Ghostbusters)</li>
+              <li>8 juegos físicos: Zumba Rush, Midnight Club LA, PES 2016, Virtua Tennis 4, Disney Infinity 3.0, Battlefield Hardline, CoD Black Ops II y Kinect Adventures!</li>
+            </ul>
+          </div>
+          <div class="price">$135.000</div>
+          <a class="btn-buy" href="https://wa.me/56930722879" target="_blank">Consultar por WhatsApp</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <img src="switchlite.jpeg" alt="Nintendo Switch Lite + 3 Juegos">
+        <div class="card-body">
+          <span class="badge">DISPONIBLE</span>
+          <h3 class="card-title">Nintendo Switch Lite + MicroSD 64GB + 3 Juegos</h3>
+          <div class="card-desc">
+            Consola probada sin detalles:
+            <ul>
+              <li>Tarjeta MicroSD de 64 GB incluida</li>
+              <li>3 juegos físicos incluidos (2 en caja + Resident Evil 4 suelto sin caja)</li>
+              <li>Se entrega probada en domicilio</li>
+            </ul>
+          </div>
+          <div class="price">$150.000</div>
+          <a class="btn-buy" href="https://wa.me" target="_blank">Consultar por WhatsApp</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <img src="nintendo3ds.jpeg" alt="Nintendo 3DS Desbloqueada">
+        <div class="card-body">
+          <span class="badge">DISPONIBLE • DESBLOQUEADA</span>
+          <h3 class="card-title">Nintendo 3DS Desbloqueada + 32GB + 8 Juegos Instalados + Mario Kart 7</h3>
+          <div class="card-desc">
+            Consola portátil Nintendo 3DS desbloqueada y operativa:
+            <ul>
+              <li>Memoria de 32 GB con 8 juegos instalados en la consola</li>
+              <li>1 juego físico incluido: Mario Kart 7</li>
+              <li>Incluye cable de carga alternativo (no original)</li>
+              <li><em>Nota: No incluye lápiz táctil (stylus)</em></li>
+            </ul>
+          </div>
+          <div class="price">$150.000</div>
+          <a class="btn-buy" href="https://wa.me" target="_blank">Consultar por WhatsApp</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <img src="nintendowii.jpeg" alt="Nintendo Wii Negra">
+        <div class="card-body">
+          <span class="badge">DISPONIBLE • DESBLOQUEADA</span>
+          <h3 class="card-title">Nintendo Wii Negra Desbloqueada + MicroSD 64GB</h3>
+          <div class="card-desc">
+            Lista para conectar directo a TV moderna:
+            <ul>
+              <li>Consola Nintendo Wii negra desbloqueada</li>
+              <li>Tarjeta MicroSD de 64 GB + Adaptador HDMI</li>
+              <li>1 Control Wii Remote celeste + Juego Mario Strikers</li>
+            </ul>
+          </div>
+          <div class="price">$75.000</div>
+          <a class="btn-buy" href="https://wa.me" target="_blank">Consultar por WhatsApp</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <img src="mandops5.jpeg" alt="Mando PS5">
+        <div class="card-body">
+          <span class="badge">DISPONIBLE</span>
+          <h3 class="card-title">Mando PlayStation 5 DualSense Blanco</h3>
+          <div class="card-desc">
+            Control inalámbrico original de PS5:
+            <ul>
+              <li>Incluye caja blanca con funda protectora</li>
+              <li>Botones, gatillos y análogos probados sin fallas</li>
+              <li><em>Nota: No incluye cable cargador</em></li>
+            </ul>
+          </div>
+          <div class="price">$60.000</div>
+          <a class="btn-buy" href="https://wa.me" target="_blank">Consultar por WhatsApp</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <img src="lotejuegos.jpeg" alt="Lote 8 Juegos Xbox">
+        <div class="card-body">
+          <span class="badge">DISPONIBLE • LOTE COMPLETO</span>
+          <h3 class="card-title">Lote 8 Juegos Físicos Xbox 360 / Xbox One</h3>
+          <div class="card-desc">
+            Pack de 8 títulos originales en caja:
+            <ul>
+              <li>Call of Duty 2 / Halo Wars / Halo 4</li>
+              <li>Dark Souls / BioShock Infinite</li>
+              <li>LEGO Indiana Jones + Kung Fu Panda</li>
+              <li>Red Dead Redemption GOTY (Xbox One) / PES 2018</li>
+            </ul>
+          </div>
+          <div class="price">$50.000</div>
+          <a class="btn-buy" href="https://wa.me" target="_blank">Consultar por WhatsApp</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <footer>
+    <p><strong>YK Store Vallenar</strong> — Todos los equipos se entregan probados.</p>
+    <p>Solo retiro en domicilio en Vallenar (sin envíos). La dirección exacta se entrega por WhatsApp al coordinar hora.</p>
+  </footer>
+
+</body>
+</html>
+
