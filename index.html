@@ -67,6 +67,26 @@
     .gift-tag { animation: giftPulse 2s ease-in-out infinite; }
     @keyframes giftPulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.07); } }
     @media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; transition: none; } .btn-buy, .gift-tag, body::before { animation: none; } }
+    .float-layer { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
+    .float-item { position: absolute; width: 70px; height: 70px; opacity: 0.22; animation: floatUp 18s linear infinite; }
+    .float-item svg { width: 100%; height: 100%; fill: none; stroke: var(--cyan); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+    .float-item.gold svg { stroke: var(--gold); }
+    .float-item:nth-child(1) { left: 2%; animation-duration: 20s; animation-delay: 0s; }
+    .float-item:nth-child(2) { left: 6%; width: 50px; height: 50px; animation-duration: 16s; animation-delay: -6s; }
+    .float-item:nth-child(3) { left: 3%; width: 90px; height: 90px; animation-duration: 24s; animation-delay: -12s; }
+    .float-item:nth-child(4) { right: 2%; animation-duration: 19s; animation-delay: -3s; }
+    .float-item:nth-child(5) { right: 6%; width: 50px; height: 50px; animation-duration: 15s; animation-delay: -9s; }
+    .float-item:nth-child(6) { right: 3%; width: 90px; height: 90px; animation-duration: 23s; animation-delay: -14s; }
+    @keyframes floatUp { 0% { transform: translateY(110vh) rotate(0deg); } 100% { transform: translateY(-20vh) rotate(360deg); } }
+    .container, header, footer { position: relative; z-index: 1; }
+    @media (max-width: 900px) { .float-item { opacity: 0.12; } }
+    .marquee { overflow: hidden; border-top: 1px solid #1e3554; border-bottom: 1px solid #1e3554; padding: 14px 0; margin-top: 40px; position: relative; z-index: 1; background: rgba(16, 31, 51, 0.6); }
+    .marquee-track { display: flex; gap: 60px; width: max-content; animation: marqueeMove 28s linear infinite; }
+    .marquee:hover .marquee-track { animation-play-state: paused; }
+    .marquee-track svg { width: 48px; height: 48px; fill: none; stroke: var(--cyan); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0; }
+    .marquee-track svg.gold { stroke: var(--gold); }
+    @keyframes marqueeMove { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+    @media (prefers-reduced-motion: reduce) { .float-item, .marquee-track { animation: none; } }
     .service-section { margin-top: 50px; }
     .service-intro { color: var(--text-muted); margin-bottom: 20px; font-size: 0.95rem; }
     .service-banner { text-align: center; padding: 40px 20px; border-radius: 12px; border: 1px solid var(--cyan); margin-bottom: 22px; background: linear-gradient(135deg, #0d1b2a 0%, #13263e 50%, #0d1b2a 100%); }
@@ -90,6 +110,15 @@
     <div class="splash-line"></div>
     <div class="splash-sub">CONSOLAS • JUEGOS • ACCESORIOS</div>
     <div class="splash-loader"><span></span><span></span><span></span></div>
+  </div>
+
+  <div class="float-layer" aria-hidden="true">
+    <div class="float-item"><svg viewBox="0 0 64 64"><path d="M14 22h36a10 10 0 0 1 10 10l-3 14a6 6 0 0 1-10 3l-5-7H22l-5 7a6 6 0 0 1-10-3L4 32a10 10 0 0 1 10-10z"/><path d="M18 31v8M14 35h8"/><circle cx="44" cy="31" r="2"/><circle cx="50" cy="36" r="2"/></svg></div>
+    <div class="float-item gold"><svg viewBox="0 0 64 64"><rect x="8" y="12" width="48" height="40" rx="6"/><rect x="15" y="18" width="34" height="20" rx="2"/><path d="M20 45h8M24 41v8"/><circle cx="42" cy="43" r="2"/><circle cx="48" cy="46" r="2"/></svg></div>
+    <div class="float-item"><svg viewBox="0 0 64 64"><path d="M32 6l6 17h18l-14 11 5 18-15-11-15 11 5-18L8 23h18z"/></svg></div>
+    <div class="float-item gold"><svg viewBox="0 0 64 64"><path d="M14 22h36a10 10 0 0 1 10 10l-3 14a6 6 0 0 1-10 3l-5-7H22l-5 7a6 6 0 0 1-10-3L4 32a10 10 0 0 1 10-10z"/><path d="M18 31v8M14 35h8"/><circle cx="44" cy="31" r="2"/><circle cx="50" cy="36" r="2"/></svg></div>
+    <div class="float-item"><svg viewBox="0 0 64 64"><rect x="8" y="12" width="48" height="40" rx="6"/><rect x="15" y="18" width="34" height="20" rx="2"/><path d="M20 45h8M24 41v8"/><circle cx="42" cy="43" r="2"/><circle cx="48" cy="46" r="2"/></svg></div>
+    <div class="float-item gold"><svg viewBox="0 0 64 64"><path d="M32 6l6 17h18l-14 11 5 18-15-11-15 11 5-18L8 23h18z"/></svg></div>
   </div>
 
   <header>
@@ -284,6 +313,27 @@
       </div>
     </div>
 
+  </div>
+
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track">
+      <svg viewBox="0 0 64 64"><path d="M14 22h36a10 10 0 0 1 10 10l-3 14a6 6 0 0 1-10 3l-5-7H22l-5 7a6 6 0 0 1-10-3L4 32a10 10 0 0 1 10-10z"/><path d="M18 31v8M14 35h8"/><circle cx="44" cy="31" r="2"/><circle cx="50" cy="36" r="2"/></svg>
+      <svg class="gold" viewBox="0 0 64 64"><rect x="8" y="12" width="48" height="40" rx="6"/><rect x="15" y="18" width="34" height="20" rx="2"/><path d="M20 45h8M24 41v8"/><circle cx="42" cy="43" r="2"/><circle cx="48" cy="46" r="2"/></svg>
+      <svg viewBox="0 0 64 64"><path d="M32 6l6 17h18l-14 11 5 18-15-11-15 11 5-18L8 23h18z"/></svg>
+      <svg class="gold" viewBox="0 0 64 64"><path d="M14 22h36a10 10 0 0 1 10 10l-3 14a6 6 0 0 1-10 3l-5-7H22l-5 7a6 6 0 0 1-10-3L4 32a10 10 0 0 1 10-10z"/><path d="M18 31v8M14 35h8"/><circle cx="44" cy="31" r="2"/><circle cx="50" cy="36" r="2"/></svg>
+      <svg viewBox="0 0 64 64"><rect x="8" y="12" width="48" height="40" rx="6"/><rect x="15" y="18" width="34" height="20" rx="2"/><path d="M20 45h8M24 41v8"/><circle cx="42" cy="43" r="2"/><circle cx="48" cy="46" r="2"/></svg>
+      <svg class="gold" viewBox="0 0 64 64"><path d="M32 6l6 17h18l-14 11 5 18-15-11-15 11 5-18L8 23h18z"/></svg>
+      <svg viewBox="0 0 64 64"><path d="M14 22h36a10 10 0 0 1 10 10l-3 14a6 6 0 0 1-10 3l-5-7H22l-5 7a6 6 0 0 1-10-3L4 32a10 10 0 0 1 10-10z"/><path d="M18 31v8M14 35h8"/><circle cx="44" cy="31" r="2"/><circle cx="50" cy="36" r="2"/></svg>
+      <svg class="gold" viewBox="0 0 64 64"><rect x="8" y="12" width="48" height="40" rx="6"/><rect x="15" y="18" width="34" height="20" rx="2"/><path d="M20 45h8M24 41v8"/><circle cx="42" cy="43" r="2"/><circle cx="48" cy="46" r="2"/></svg>
+      <svg viewBox="0 0 64 64"><path d="M32 6l6 17h18l-14 11 5 18-15-11-15 11 5-18L8 23h18z"/></svg>
+      <svg class="gold" viewBox="0 0 64 64"><path d="M14 22h36a10 10 0 0 1 10 10l-3 14a6 6 0 0 1-10 3l-5-7H22l-5 7a6 6 0 0 1-10-3L4 32a10 10 0 0 1 10-10z"/><path d="M18 31v8M14 35h8"/><circle cx="44" cy="31" r="2"/><circle cx="50" cy="36" r="2"/></svg>
+      <svg viewBox="0 0 64 64"><rect x="8" y="12" width="48" height="40" rx="6"/><rect x="15" y="18" width="34" height="20" rx="2"/><path d="M20 45h8M24 41v8"/><circle cx="42" cy="43" r="2"/><circle cx="48" cy="46" r="2"/></svg>
+      <svg class="gold" viewBox="0 0 64 64"><path d="M32 6l6 17h18l-14 11 5 18-15-11-15 11 5-18L8 23h18z"/></svg>
+      <svg viewBox="0 0 64 64"><path d="M14 22h36a10 10 0 0 1 10 10l-3 14a6 6 0 0 1-10 3l-5-7H22l-5 7a6 6 0 0 1-10-3L4 32a10 10 0 0 1 10-10z"/><path d="M18 31v8M14 35h8"/><circle cx="44" cy="31" r="2"/><circle cx="50" cy="36" r="2"/></svg>
+      <svg class="gold" viewBox="0 0 64 64"><rect x="8" y="12" width="48" height="40" rx="6"/><rect x="15" y="18" width="34" height="20" rx="2"/><path d="M20 45h8M24 41v8"/><circle cx="42" cy="43" r="2"/><circle cx="48" cy="46" r="2"/></svg>
+      <svg viewBox="0 0 64 64"><path d="M32 6l6 17h18l-14 11 5 18-15-11-15 11 5-18L8 23h18z"/></svg>
+      <svg class="gold" viewBox="0 0 64 64"><path d="M14 22h36a10 10 0 0 1 10 10l-3 14a6 6 0 0 1-10 3l-5-7H22l-5 7a6 6 0 0 1-10-3L4 32a10 10 0 0 1 10-10z"/><path d="M18 31v8M14 35h8"/><circle cx="44" cy="31" r="2"/><circle cx="50" cy="36" r="2"/></svg>
+    </div>
   </div>
 
   <footer>
