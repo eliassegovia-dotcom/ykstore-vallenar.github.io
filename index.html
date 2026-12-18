@@ -52,6 +52,21 @@
     @keyframes bounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-12px); } }
     @keyframes splashOut { to { opacity: 0; visibility: hidden; } }
     @media (max-width: 600px) { .splash-logo { font-size: 2.6rem; letter-spacing: 3px; } }
+    body::before { content: ''; position: fixed; inset: 0; z-index: -1; background: radial-gradient(circle at 20% 20%, rgba(0, 229, 255, 0.10), transparent 40%), radial-gradient(circle at 80% 70%, rgba(245, 185, 66, 0.10), transparent 40%); background-size: 140% 140%; animation: bgMove 14s ease-in-out infinite alternate; }
+    @keyframes bgMove { from { background-position: 0% 0%; } to { background-position: 100% 100%; } }
+    .reveal { opacity: 0; transform: translateY(45px) scale(0.97); transition: opacity 0.8s ease, transform 0.8s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0) scale(1); }
+    .card, .service-card { transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease, opacity 0.8s ease; }
+    .card:hover, .service-card:hover { transform: translateY(-8px); box-shadow: 0 12px 30px rgba(0, 229, 255, 0.18); }
+    .card img { transition: transform 0.5s ease; }
+    .card:hover img { transform: scale(1.06); }
+    .btn-buy { animation: pulseBtn 2.4s ease-in-out infinite; }
+    @keyframes pulseBtn { 0%, 100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.5); } 50% { box-shadow: 0 0 0 10px rgba(37, 211, 102, 0); } }
+    .section-title { transition: padding-left 0.3s ease; }
+    .section-title:hover { padding-left: 20px; }
+    .gift-tag { animation: giftPulse 2s ease-in-out infinite; }
+    @keyframes giftPulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.07); } }
+    @media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; transition: none; } .btn-buy, .gift-tag, body::before { animation: none; } }
     .service-section { margin-top: 50px; }
     .service-intro { color: var(--text-muted); margin-bottom: 20px; font-size: 0.95rem; }
     .service-banner { text-align: center; padding: 40px 20px; border-radius: 12px; border: 1px solid var(--cyan); margin-bottom: 22px; background: linear-gradient(135deg, #0d1b2a 0%, #13263e 50%, #0d1b2a 100%); }
@@ -155,10 +170,10 @@
           <span class="badge">DISPONIBLE • DESBLOQUEADA</span>
           <h3 class="card-title">Nintendo Wii Negra Desbloqueada + MicroSD 64GB</h3>
           <div class="card-desc">
-            Lista para conectar directo a TV moderna:
+            Lista para conectar con su cable AV original:
             <ul>
               <li>Consola Nintendo Wii negra desbloqueada</li>
-              <li>Tarjeta MicroSD de 64 GB + Adaptador HDMI</li>
+              <li>Tarjeta MicroSD de 64 GB + Cable AV original (video y audio)</li>
               <li>1 Control Wii Remote negro + Juego Mario Kart Wii</li>
             </ul>
           </div>
@@ -275,6 +290,29 @@
     <p><strong>YK Store Vallenar</strong> — Todos los equipos se entregan probados.</p>
     <p>Solo retiro en domicilio en Vallenar (sin envíos). La dirección exacta se entrega por WhatsApp al coordinar hora.</p>
   </footer>
+
+  <script>
+    (function () {
+      var items = document.querySelectorAll('.card, .service-card, .section-title, .service-banner, .service-intro, .rules-banner');
+      items.forEach(function (el, i) {
+        el.classList.add('reveal');
+        el.style.transitionDelay = ((i % 3) * 0.12) + 's';
+      });
+      if (!('IntersectionObserver' in window)) {
+        items.forEach(function (el) { el.classList.add('visible'); });
+        return;
+      }
+      var observer = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12 });
+      items.forEach(function (el) { observer.observe(el); });
+    })();
+  </script>
 
 </body>
 </html>
