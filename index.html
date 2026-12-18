@@ -342,6 +342,9 @@
   </footer>
 
   <script>
+    if ('scrollRestoration' in history) { history.scrollRestoration = 'manual'; }
+    window.scrollTo(0, 0);
+    window.addEventListener('load', function () { window.scrollTo(0, 0); });
     (function () {
       var items = document.querySelectorAll('.card, .service-card, .section-title, .service-banner, .service-intro, .rules-banner');
       items.forEach(function (el, i) {
